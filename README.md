@@ -63,6 +63,14 @@ A second go at what `continents` was after, rebuilt around what stopped it. Wolv
 
 The lessons of `hail_mary`, taken back to one walled map with four large continents, which anyone can swim between at a cost. Grass grows on the land, bison and hares eat it, and wolves eat them, and every one of the three evolves. Prey numbers come only from who is born and who dies: a continent only gets a wandering animal when it has almost none of a kind left. Bison, wolves, and hares rise and fall against each other every few hours, with wolves following bison. See [projects/food_web/README.md](projects/food_web/README.md).
 
+### `stash`
+
+A test of whether an LSTM learning live, with an actor-critic, really learns to remember. An organism with `chase_target`'s body is shown where a nut is while it is held still. Then the nut is hidden, and a fly buzzes around that it gets paid to stay close to. Then it is dropped somewhere at random, standing still, and has to go and get the nut. So nothing about where it is, or how it is moving, can say where the nut was, and the only place left to keep it is the LSTM. How long it is kept busy grows while it keeps finding the nut. The LSTM learns from 32 steps of backprop at a time, along with `sim::CellTrace`, which lets it learn from further back than that. A readout draws where the memory says the nut is, and `stash_headless` can wipe the memory at the drop, or swap in another world's, to show that it is the LSTM that has the nut. See [projects/stash/README.md](projects/stash/README.md).
+
+### `stash_solo`
+
+`stash` with one organism, in one world, learning from nothing but its one life: no copies of the world, no replay, and a memory that never gets reset. It holds the nut for up to 190 steps (38 s) while chasing the fly, with backprop only ever reaching 32. Wiping its memory, giving it back an old one, and freezing its LSTM at random weights show that the nut is in the LSTM, and that the LSTM learned to keep it there. See [projects/stash_solo/README.md](projects/stash_solo/README.md), which also compares it with other work on memory in reinforcement learning.
+
 ## Installing the tools (MSYS2)
 
 The build uses GCC, CMake, Ninja, and GTK3 from the MSYS2 **UCRT64** environment.
@@ -147,7 +155,7 @@ cmake --build --preset msys2-ucrt64 --target chase_target
 ./build/chase_target.exe
 ```
 
-The targets are `chase_target`, `find_food`, `thruster_chase`, `island_food`, `memory_chase`, `island_evolution`, `continents`, `hail_mary`, and `food_web`. To build all of them at once, leave off the target:
+The targets are `chase_target`, `find_food`, `thruster_chase`, `island_food`, `memory_chase`, `island_evolution`, `continents`, `hail_mary`, `food_web`, `stash`, and `stash_solo`. To build all of them at once, leave off the target:
 
 ```bash
 cmake --build --preset msys2-ucrt64

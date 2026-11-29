@@ -13,6 +13,8 @@ Every folder in here is a task that the GUI gets compiled for. Each one builds t
 | `continents` | `island_evolution` across six continents and two cold poles, where agents can see, bite, eat, hold on to, and call out to each other, and grow with how well fed they are. |
 | `hail_mary` | Wolf packs that share a genome evolve to hunt bison that take more than one wolf, and to call to each other across continents where half can't hear. See its README. |
 | `food_web` | `hail_mary`'s lessons on one walled map with four continents and grass, where evolving bison, hares, and wolves are born and die, and cycle against each other. See its README. |
+| `stash` | An organism is shown a nut, kept busy chasing a fly, then dropped somewhere at random and has to go back for the nut, so the only place to keep it is its LSTM. See its README. |
+| `stash_solo` | `stash` with one organism in one world, learning from its one life, with no copies of the world to average over. See its README. |
 
 ## Compiling
 
