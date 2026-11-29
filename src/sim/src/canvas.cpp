@@ -8,7 +8,7 @@ void Canvas::swap_contents(PlotContents& contents)
 {
     std::scoped_lock lock(data_mutex, text_mutex);
 
-    current_plot_items.swap(contents.plots);
+    plot_items.swap(contents.plots);
     text_items.swap(contents.text);
 }
 
